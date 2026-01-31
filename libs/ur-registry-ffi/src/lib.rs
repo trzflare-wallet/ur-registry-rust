@@ -1,6 +1,6 @@
 mod crypto_hd_key;
 mod response;
-mod solana;
+mod trezoa;
 mod extend;
 mod types;
 mod ur_decoder;

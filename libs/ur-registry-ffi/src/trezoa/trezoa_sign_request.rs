@@ -3,7 +3,7 @@ use crate::types::{PtrString, PtrVoid};
 use crate::utils::{convert_ptr_string_to_string, parse_ptr_string_to_bytes};
 
 use ur_registry::crypto_key_path::CryptoKeyPath;
-use ur_registry::solana::sol_sign_request::{SignType, SolSignRequest};
+use ur_registry::trezoa::sol_sign_request::{SignType, SolSignRequest};
 use ur_registry::traits::{To, RegistryItem};
 
 pub fn resolve(data: Vec<u8>) -> PtrResponse {

@@ -8,8 +8,8 @@ import 'package:ur_registry_flutter/registries/crypto_psbt.dart';
 import 'package:ur_registry_flutter/registries/ethereum/eth_sign_request.dart';
 import 'package:ur_registry_flutter/registries/ethereum/eth_signature.dart';
 import 'package:ur_registry_flutter/registries/extend/crypto_multi_accounts.dart';
-import 'package:ur_registry_flutter/registries/solana/sol_sign_request.dart';
-import 'package:ur_registry_flutter/registries/solana/sol_signature.dart';
+import 'package:ur_registry_flutter/registries/trezoa/sol_sign_request.dart';
+import 'package:ur_registry_flutter/registries/trezoa/sol_signature.dart';
 import 'package:ur_registry_flutter/ur_decoder.dart';
 import 'package:ur_registry_flutter/ur_encoder.dart';
 import 'package:ur_registry_flutter/ur_registry_flutter.dart';
@@ -53,7 +53,7 @@ void main() {
     }
   });
 
-  test("generate solana transaction", () async {
+  test("generate trezoa transaction", () async {
     List<int> signData = List.from(hex.decoder.convert("01020304"));
     String path = "M/44'/501'/0'/0/1";
     String xfp = "01020304";
@@ -69,9 +69,9 @@ void main() {
     }
   });
 
-  test("collect sol signature", () async {
+  test("collect trz signature", () async {
     String ur =
-        "UR:SOL-SIGNATURE/OEADTPDAGDNDCAWMGTFRKIGRPMNDUTDNBTKGFSSBJNAOHDFZTYWTOSRFTAHPRDCTRKBEGYLOGDGHJKBAFHFLAMFWLOHGHTPSSEAOZORSIMNYBBTNNBIYNLCKENBTFMEEAMSABNAEOXASJKWSWFKEKIIECKHPECCKSSPTNDZELNWFECYLDRCYHKWS";
+        "UR:TRZ-SIGNATURE/OEADTPDAGDNDCAWMGTFRKIGRPMNDUTDNBTKGFSSBJNAOHDFZTYWTOSRFTAHPRDCTRKBEGYLOGDGHJKBAFHFLAMFWLOHGHTPSSEAOZORSIMNYBBTNNBIYNLCKENBTFMEEAMSABNAEOXASJKWSWFKEKIIECKHPECCKSSPTNDZELNWFECYLDRCYHKWS";
     URDecoder urDecoder = URDecoder();
     while (!urDecoder.isComplete()) {
       urDecoder.receive(ur);

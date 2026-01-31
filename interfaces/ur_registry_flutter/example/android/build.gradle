@@ -20,10 +20,10 @@ allprojects {
 
 rootProject.buildDir = '../build'
 subprojects {
-    project.buildDir = "${rootProject.buildDir}/${project.name}"
+    trezoa.buildDir = "${rootProject.buildDir}/${trezoa.name}"
 }
 subprojects {
-    project.evaluationDependsOn(':app')
+    trezoa.evaluationDependsOn(':app')
 }
 
 task clean(type: Delete) {

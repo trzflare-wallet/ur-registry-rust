@@ -1,4 +1,4 @@
-use ur_registry::solana::sol_signature::SolSignature;
+use ur_registry::trezoa::sol_signature::SolSignature;
 use ur_registry::traits::From;
 use crate::response::{PtrResponse, Response};
 use crate::types::PtrVoid;

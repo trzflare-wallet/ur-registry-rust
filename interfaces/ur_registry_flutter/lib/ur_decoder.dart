@@ -8,10 +8,10 @@ import 'package:ur_registry_flutter/registries/crypto_psbt.dart';
 import 'package:ur_registry_flutter/registries/ethereum/eth_sign_request.dart';
 import 'package:ur_registry_flutter/registries/ethereum/eth_signature.dart';
 import 'package:ur_registry_flutter/registries/extend/crypto_multi_accounts.dart';
-import 'package:ur_registry_flutter/registries/solana/sol_signature.dart';
+import 'package:ur_registry_flutter/registries/trezoa/sol_signature.dart';
 import 'package:ur_registry_flutter/response.dart';
 
-import 'registries/solana/sol_sign_request.dart';
+import 'registries/trezoa/sol_sign_request.dart';
 
 const nativePrefix = "ur_decoder";
 
@@ -28,7 +28,7 @@ enum SupportedType {
   cryptoAccount,
   cryptoPSBT,
   cryptoMultiAccounts,
-  // sol
+  // trz
   solSignRequest,
   solSignature,
   // eth
@@ -49,8 +49,8 @@ const _cryptoHDKey = 'crypto-hdkey';
 const _cryptoAccount = 'crypto-account';
 const _cryptoPSBT = 'crypto-psbt';
 const _cryptoMultiAccounts = 'crypto-multi-accounts';
-const _solSignRequest = 'sol-sign-request';
-const _solSignature = 'sol-signature';
+const _solSignRequest = 'trz-sign-request';
+const _solSignature = 'trz-signature';
 const _ethSignRequest = 'eth-sign-request';
 const _ethSignature = 'eth-signature';
 
@@ -116,7 +116,7 @@ class URDecoder extends NativeObject {
         final response =
             nativeResolve(nativeObject, _cryptoMultiAccounts.toNativeUtf8()).ref;
         return CryptoMultiAccounts(response.getObject());
-      // sol
+      // trz
       case SupportedType.solSignRequest:
         final response =
             nativeResolve(nativeObject, _solSignRequest.toNativeUtf8()).ref;
